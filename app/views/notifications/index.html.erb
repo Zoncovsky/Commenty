@@ -1,0 +1,33 @@
+<div class="flex items-baseline justify-between mb-4">
+  <h1 class="font-serif italic text-2xl">Notifications</h1>
+
+  <% if current_user.notifications.unread.any? %>
+    <%= button_to mark_all_as_read_notifications_path, method: :patch,
+          class: "text-xs text-stone-500 border border-stone-200 rounded-lg px-3 py-1.5
+                  hover:bg-stone-50 transition-colors cursor-pointer bg-white" do %>
+      Mark all as read
+    <% end %>
+  <% end %>
+</div>
+
+<% if @notifications.any? %>
+  <div class="flex flex-col gap-2">
+    <% @notifications.each do |notification| %>
+      <%= render "notification", notification: notification %>
+    <% end %>
+  </div>
+
+  <% if @pagy.pages > 1 %>
+    <div class="flex justify-center mt-5">
+      <%== @pagy.series_nav %>
+    </div>
+  <% end %>
+<% else %>
+  <div class="bg-white border border-stone-200 rounded-xl px-6 py-12 text-center">
+    <div class="flex justify-center mb-2 text-stone-300">
+      <%= render "icons/bell", class_name: "w-8 h-8" %>
+    </div>
+    <p class="text-stone-500 text-sm">No notifications yet</p>
+    <p class="text-stone-400 text-xs mt-1">Mention someone with @username to notify them</p>
+  </div>
+<% end %>

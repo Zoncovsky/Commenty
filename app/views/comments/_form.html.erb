@@ -1,0 +1,21 @@
+<%= form_with model: comment, class: "flex flex-col gap-2.5" do |f| %>
+  <% if comment.errors.any? %>
+    <div class="text-sm text-red-600 bg-red-50 border border-red-200 rounded-lg px-3 py-2">
+      <%= comment.errors.full_messages.to_sentence %>
+    </div>
+  <% end %>
+
+  <%= f.text_area :body,
+        rows: 3,
+        placeholder: "Write a comment… mention users with @username",
+        class: "w-full bg-stone-50 border border-stone-200 rounded-lg px-3 py-2.5
+                text-sm leading-relaxed resize-none focus:outline-none
+                focus:border-stone-400 placeholder:text-stone-400 transition-colors" %>
+
+  <div class="flex items-center justify-between">
+    <span class="text-xs text-stone-400">Use @username to notify someone</span>
+    <%= f.submit comment.new_record? ? "Post comment" : "Save changes",
+          class: "bg-stone-900 text-stone-100 text-sm font-medium px-4 py-1.5
+                  rounded-lg hover:opacity-80 transition-opacity cursor-pointer" %>
+  </div>
+<% end %>

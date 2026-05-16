@@ -1,0 +1,12 @@
+.pagy nav { display: flex; gap: 4px; align-items: center; }
+.pagy nav a, .pagy nav span {
+  display: flex; align-items: center; justify-content: center;
+  width: 30px; height: 30px; border-radius: 8px; font-size: 13px;
+  border: 0.5px solid theme('colors.stone.200');
+  color: theme('colors.stone.500');
+  text-decoration: none; transition: all 0.1s;
+}
+.pagy nav a:hover { border-color: theme('colors.stone.400'); color: theme('colors.stone.800'); }
+.pagy nav span[aria-current] {
+  background: theme('colors.stone.900'); color: white; border-color: theme('colors.stone.900');
+}

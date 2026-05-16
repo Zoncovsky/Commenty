@@ -1,0 +1,10 @@
+<div class="max-w-xl">
+  <div class="flex items-baseline justify-between mb-4">
+    <h1 class="font-serif italic text-2xl">Edit comment</h1>
+    <%= link_to "← Back", comments_path, class: "text-sm text-stone-400 hover:text-stone-600" %>
+  </div>
+
+  <div class="bg-white border border-stone-200 rounded-xl p-4">
+    <%= render "form", comment: @comment %>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+<div class="flex flex-col gap-4">
+
+  <div class="bg-white border border-stone-200 rounded-xl p-4">
+    <p class="text-[11px] font-medium uppercase tracking-widest text-stone-400 mb-3">
+      Notifications
+    </p>
+    <% notifications = current_user.notifications.recent.limit(5) %>
+    <% if notifications.any? %>
+      <div class="flex flex-col gap-0.5">
+        <% notifications.each do |n| %>
+          <%= render "notifications/item", notification: n %>
+        <% end %>
+      </div>
+      <%= button_to "Mark all as read", mark_all_as_read_notifications_path,
+            method: :patch,
+            class: "w-full mt-2 text-xs text-stone-400 hover:text-stone-600
+                    transition-colors text-center bg-transparent border-0 cursor-pointer" %>
+    <% else %>
+      <p class="text-xs text-stone-400 text-center py-2">No notifications</p>
+    <% end %>
+  </div>
+
+  <div class="bg-white border border-stone-200 rounded-xl p-4">
+    <p class="text-[11px] font-medium uppercase tracking-widest text-stone-400 mb-3">Stats</p>
+    <div class="grid grid-cols-2 gap-2">
+      <% [
+        [Comment.count, "comments"],
+        [current_user.notifications.unread.count, "unread"],
+        [User.count, "users"],
+        [Notification.where(recipient: current_user).count, "mentions"]
+      ].each do |num, label| %>
+        <div class="bg-stone-50 rounded-lg p-2.5 text-center">
+          <div class="font-serif text-2xl leading-none"><%= num %></div>
+          <div class="text-[11px] text-stone-400 mt-0.5"><%= label %></div>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,50 @@
+<nav class="sticky top-0 z-10 bg-white border-b border-stone-200 h-14 px-6 flex items-center justify-between">
+  <%= link_to root_path, class: "font-serif italic text-xl tracking-tight" do %>
+    commenty
+  <% end %>
+
+  <% if user_signed_in? %>
+    <%= form_with url: comments_path, method: :get, class: "relative" do |f| %>
+      <span class="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400 pointer-events-none">
+        <%= render "icons/search", class_name: "w-4 h-4" %>
+      </span>
+      <%= f.search_field :q,
+            value: params[:q],
+            placeholder: "Search comments…",
+            class: "bg-stone-100 border border-stone-200 rounded-full pl-8 pr-4 py-1.5
+                    text-sm w-48 focus:w-60 focus:outline-none focus:border-stone-400
+                    transition-all placeholder:text-stone-400" %>
+    <% end %>
+
+    <div class="flex items-center gap-2">
+      <%= link_to notifications_path,
+            class: "relative w-9 h-9 rounded-full flex items-center justify-center
+                    text-stone-500 hover:bg-stone-100 transition-colors" do %>
+        <%= render "icons/bell", class_name: "w-5 h-5" %>
+        <% unread = current_user.notifications.unread.count %>
+        <% if unread > 0 %>
+          <span class="absolute top-1 right-1 w-2 h-2 rounded-full bg-orange-500
+                       border-2 border-white"></span>
+        <% end %>
+      <% end %>
+
+      <div class="relative" data-controller="dropdown">
+        <button data-action="dropdown#toggle"
+                class="w-8 h-8 rounded-full bg-amber-50 border border-amber-300
+                       text-amber-800 text-xs font-medium flex items-center justify-center">
+          <%= current_user.username.first(2).upcase %>
+        </button>
+
+        <div data-dropdown-target="menu"
+             class="hidden absolute right-0 top-10 bg-white border border-stone-200
+                    rounded-xl shadow-sm w-44 py-1 text-sm">
+          <span class="block px-4 py-2 text-stone-400 text-xs border-b border-stone-100">
+            @<%= current_user.username %>
+          </span>
+          <%= link_to "Sign out", destroy_user_session_path, data: { turbo_method: :delete },
+                class: "block px-4 py-2 text-stone-600 hover:bg-stone-50" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</nav>

@@ -1,0 +1,38 @@
+<div class="flex items-baseline justify-between mb-4">
+  <h1 class="font-serif italic text-2xl">All comments</h1>
+  <span class="text-xs text-stone-400"><%= @pagy.count %> total</span>
+</div>
+
+<div class="bg-white border border-stone-200 rounded-xl p-4 mb-4">
+  <div class="flex items-center gap-2.5 mb-3">
+    <div class="w-7 h-7 rounded-full bg-amber-50 border border-amber-300 flex items-center
+                justify-content-center text-xs font-medium text-amber-800 flex-shrink-0
+                flex items-center justify-center">
+      <%= current_user.username.first(2).upcase %>
+    </div>
+    <span class="text-sm text-stone-500">
+      Posting as <strong class="text-stone-800 font-medium"><%= current_user.username %></strong>
+    </span>
+  </div>
+
+  <%= render "form", comment: @comment %>
+</div>
+
+<% if params[:q].present? %>
+  <p class="text-sm text-stone-400 mb-3">
+    Results for "<%= params[:q] %>" — <%= @pagy.count %> found
+    <%= link_to "Clear", comments_path, class: "text-orange-600 hover:underline ml-1" %>
+  </p>
+<% end %>
+
+<div class="flex flex-col gap-2.5">
+  <% @comments.each do |comment| %>
+    <%= render "comment", comment: comment %>
+  <% end %>
+</div>
+
+<% if @pagy.pages > 1 %>
+  <div class="flex justify-center gap-1.5 mt-5">
+    <%== @pagy.series_nav %>
+  </div>
+<% end %>

@@ -1,0 +1,33 @@
+<div class="bg-white border border-stone-200 rounded-2xl px-7 py-8">
+
+  <h1 class="font-serif italic text-[26px] text-center mb-1">
+    com<span class="text-orange-600">·</span>menty
+  </h1>
+  <p class="text-center text-stone-400 text-[13px] mb-6">Reset your password</p>
+
+  <%= form_for resource, as: resource_name,
+        url: password_path(resource_name), html: { method: :post } do |f| %>
+
+    <div class="mb-5">
+      <%= f.label :email, class: "block text-[12px] font-medium text-stone-500 mb-1.5" %>
+      <%= f.email_field :email,
+            autofocus: true,
+            autocomplete: "email",
+            placeholder: "you@example.com",
+            class: "w-full bg-stone-50 border border-stone-200 rounded-lg
+                    px-3 py-2.5 text-[13px] text-stone-800
+                    focus:outline-none focus:border-stone-400 transition-colors
+                    placeholder:text-stone-300" %>
+    </div>
+
+    <%= f.submit "Send reset instructions",
+          class: "w-full bg-stone-900 text-stone-100 font-medium text-[13px]
+                  rounded-lg py-2.5 hover:opacity-80 transition-opacity cursor-pointer" %>
+
+  <% end %>
+
+  <p class="text-center text-[12px] text-stone-400 mt-4">
+    <%= link_to "← Back to sign in", new_session_path(resource_name),
+          class: "hover:underline" %>
+  </p>
+</div>
