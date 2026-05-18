@@ -1,24 +1,61 @@
-# README
+# Commenty
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## After cloning the repository
 
-Things you may want to cover:
+1. Install dependencies:
 
-* Ruby version
+   ```bash
+   bundle install
+   ```
 
-* System dependencies
+2. Make sure PostgreSQL is running locally for the development environment.
 
-* Configuration
+3. Prepare the database:
 
-* Database creation
+   ```bash
+   bin/setup --skip-server
+   ```
 
-* Database initialization
+   This command installs gem dependencies, runs `db:prepare`, and clears old logs and temp files.
 
-* How to run the test suite
+## Running the server
 
-* Services (job queues, cache servers, search engines, etc.)
+Start the app in development mode:
 
-* Deployment instructions
+```bash
+bin/dev
+```
 
-* ...
+`bin/dev` starts the Rails server and the Tailwind watcher. By default, the app is available at `http://localhost:3000`.
+
+## Seeds
+
+To load sample users:
+
+```bash
+bin/rails db:seed
+```
+
+This creates the following users:
+
+- `lebron@example.com`
+- `jordan@example.com`
+- `kobe@example.com`
+
+Password for all users: `password`
+
+## Tests
+
+Recommended command:
+
+```bash
+bin/test
+```
+
+`bin/test` runs `db:prepare` and starts a temporary local PostgreSQL instance for the test environment when a regular database server is not already running.
+
+If PostgreSQL is already running locally, you can also use:
+
+```bash
+bundle exec rails test
+```

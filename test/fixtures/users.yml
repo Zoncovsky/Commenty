@@ -1,0 +1,14 @@
+lebron:
+  email: lebron@example.com
+  username: lebron
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+
+kobe:
+  email: kobe@example.com
+  username: kobe
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>
+
+jordan:
+  email: jordan@example.com
+  username: jordan
+  encrypted_password: <%= Devise::Encryptor.digest(User, "password123") %>

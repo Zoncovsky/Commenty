@@ -1,0 +1,7 @@
+#!/usr/bin/env sh
+
+set -e
+
+export RAILS_ENV="${RAILS_ENV:-test}"
+
+exec bin/rails db:prepare test "$@"

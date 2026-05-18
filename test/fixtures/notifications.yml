@@ -1,0 +1,18 @@
+unread_for_kobe:
+  recipient: kobe
+  actor: lebron
+  notifiable: first_comment (Comment)
+  action: mentioned
+
+read_for_kobe:
+  recipient: kobe
+  actor: lebron
+  notifiable: first_comment (Comment)
+  action: mentioned
+  read_at: <%= Time.current %>
+
+unread_for_alice:
+  recipient: lebron
+  actor: lebron
+  notifiable: another_comment (Comment)
+  action: mentioned
