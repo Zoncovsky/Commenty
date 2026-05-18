@@ -104,7 +104,7 @@ module Commenty
     end
 
     def capture(*command)
-      IO.popen(command, err: [:child, :out], &:read)
+      IO.popen(command, err: [ :child, :out ], &:read)
     end
 
     def ensure_binary!(name)
